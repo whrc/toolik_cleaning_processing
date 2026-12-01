@@ -123,28 +123,34 @@ df_master[, TIMESTAMP := as.POSIXct(TIMESTAMP, tz = "UTC")]
 print(range(df_master$TIMESTAMP, na.rm = TRUE))
 print(df_master[order(TIMESTAMP)][.N, .(TIMESTAMP)])
 
-met = read.csv("C:/Users/klynoe/Documents/toolik/R_outputs/AllBiomet_202505_202512.csv")
+#get rid of empty columns
+
+## Identify columns containing only NA
+all_na_cols <- sapply(df_master, function(x) all(is.na(x)))
+
+# Remove those columns
+df_master <- df_master[, !all_na_cols, with = FALSE]
 
 
-met$TIMESTAMP <- format(
-  as.POSIXct(met$TIMESTAMP, tz = "UTC"),"%Y-%m-%d %H:%M")
+#met = read.csv("C:/Users/klynoe/Documents/toolik/R_outputs/AllBiomet_202505_202512.csv")
+#met$TIMESTAMP <- format(
+ # as.POSIXct(met$TIMESTAMP, tz = "UTC"),"%Y-%m-%d %H:%M")
 
 # 6. Generate a continuous 30-minute time grid starting from your specific date
-start_date <- as.POSIXct("2025-05-01 00:00:00", tz = "UTC")
-stop_date = as.POSIXct("2025-12-31 23:30:00", tz = "UTC")
+start_date <- as.POSIXct("2026-03-01 00:00:00", tz = "UTC")
+stop_date = as.POSIXct("2026-07-31 23:30:00", tz = "UTC")
 ts_grid <- data.frame(TIMESTAMP = seq(
   from = start_date,
   to = stop_date,
   by = 60 * 30
 ))
 
-df = 
 
 # 7. Merge onto grid to reveal NAs where records are missing
 df_master <- merge(ts_grid, df_master, by = "TIMESTAMP", all.x = TRUE)
 ###########################
 
-write.csv(df_master,'C:/Users/klynoe/Documents/toolik/R_outputs/met/toolik_met_202608_202609.csv',row.names = F)
+write.csv(df_master,'C:/Users/klynoe/Documents/toolik/R_outputs/met/toolik_met_202603_202607.csv',row.names = F)
 ###########
 
 ###MERGE FLUX AND MET!!!!!!##########
