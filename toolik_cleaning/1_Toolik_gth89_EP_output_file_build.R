@@ -17,8 +17,8 @@ library(tidyr)
 ####################################################################
 
 #load in the full output flux data ##################
-fp = 'C:/Users/klynoe/Documents/toolik/eddypro_output/2026/7200/'
-#fp = 'C:/Users/klynoe/Documents/pond_inlet/202410_full/eddypro/full_output/2024'
+#fp = 'C:/Users/klynoe/Documents/toolik/eddypro_output/2026/7200/'
+fp = "C:/Users/klynoe/Desktop/toolik_full_ep_rerun/full_output/"
 files = list.files(path = fp,pattern = '*full_output.+csv$',recursive = T,full.names = T)
 
 #load the headers and data into their own lists

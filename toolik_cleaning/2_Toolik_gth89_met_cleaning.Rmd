@@ -34,19 +34,20 @@ library(tidyr)
 
 ```{r, warning=FALSE}
 
-df = read.csv('C:/Users/klynoe/Documents/toolik/R_outputs/flux_met_c/flux_c_met_c_202505_202607.csv')
+df = read.csv('C:/Users/klynoe/Documents/toolik/R_outputs/met_and_flux/US_RTS_flux_met_rpot_202505_202607.csv')
 
 #df = read.csv('C:/Users/klynoe/Documents/toolik/R_outputs/met_and_flux/toolik_flux_met_rpot_20261001_20261031.csv')
-#sd = read.csv('C:/Users/klynoe/Documents/toolik/R_outputs/met/toolik_gth89_snowdepth.csv')
+sd = read.csv('C:/Users/klynoe/Documents/toolik/R_outputs/met/toolik_gth89_snowdepth.csv')
 
 df$TIMESTAMP <- as.POSIXct(df$TIMESTAMP, format = "%Y-%m-%d %H:%M", tz = "UTC")
-#sd$TIMESTAMP <- as.POSIXct(sd$TIMESTAMP, format = "%Y-%m-%d %H:%M", tz = "UTC")
+sd$TIMESTAMP <- as.POSIXct(sd$TIMESTAMP, format = "%Y-%m-%d %H:%M", tz = "UTC")
 #df$ts <- as.POSIXct(df$ts, format = "%Y-%m-%d %H:%M", tz = "UTC")
 # Replace specific missing value indicators with NA
 df[df == -9999] <- NA
 df[df == -7999] <- NA
 #df[df == is.nan] = NA
 
+df = merge(df,sd, by = "TIMESTAMP", all.x = TRUE)
 
 ```
 
@@ -212,7 +213,7 @@ combined_pressure <- ifelse(df$TIMESTAMP < cutoff_date, df$air_p_mean.c, df$PA_4
 # Plot 13: Final master dataset visualization
 ggplot(df) + geom_point(aes(TIMESTAMP, combined_pressure), alpha = 0.5) + geom_vline(xintercept = cutoff_date, col = 'blue', linetype = 'dashed') + scale_y_continuous(limits = c(85, 97), name = lbl_y) + labs(title = "All Pressure")
 
-df$AIR_P_COMB.c = ifelse(df$TIMESTAMP < cutoff_date, df$air_p_mean.c, df$PA_4_2_1_1_1.c)
+#df$AIR_P_COMB.c = ifelse(df$TIMESTAMP < cutoff_date, df$air_p_mean.c, df$PA_4_2_1_1_1.c)
 
 ```
 #ADDING WIND COMPONENTS! ALL WIND IS FROM 3D SONIC UNTIL 2026 04 28 
@@ -563,7 +564,7 @@ ggplot(df)+geom_hline(yintercept = 0)+
 
 ```{r,  warning=FALSE}
 #adjust this value (N) to tweak how many MADs to be away from the norm
-N = 4
+N = 3
 
 #Add clean value to dataframe (_.c)
 
@@ -680,7 +681,7 @@ ggplot(data = df)+
 ```{r, warning=FALSE}
 hist(df$RN_6_5_1_1_1,breaks=100)
 plot(df$TIMESTAMP,df$RN_6_5_1_1_1,ylim = c(-400,850));abline(h=600,col= 'red');abline(h=-300, col='red')
-RN_6_5_1_1_1.limits = replace(df$RN_6_5_1_1_1, df$RN_6_5_1_1_1 < -300 | df$RN_6_5_1_1_1 > 200,NA)
+RN_6_5_1_1_1.limits = replace(df$RN_6_5_1_1_1, df$RN_6_5_1_1_1 < -300 | df$RN_6_5_1_1_1 > 600,NA)
 hist(RN_6_5_1_1_1.limits,breaks=100)
 plot(df$TIMESTAMP,RN_6_5_1_1_1.limits)
 df$RN_6_5_1_1_1.c = RN_6_5_1_1_1.limits
@@ -697,9 +698,9 @@ ggplot(data = df)+
 
 ```{r, warning=FALSE}
 hist(df$SWIN_6_10_1_1_1,breaks=100)
-plot(df$TIMESTAMP,df$SWIN_6_10_1_1_1,ylim = c(0,1000));abline(h=350,col= 'red');abline(h=-1, col='red')
+plot(df$TIMESTAMP,df$SWIN_6_10_1_1_1,ylim = c(0,1000));abline(h=850,col= 'red');abline(h=-1, col='red')
 SWIN_6_10_1_1_1.limits = df$SWIN_6_10_1_1_1
-SWIN_6_10_1_1_1.limits [df$SWIN_6_10_1_1_1 > 350] = NA
+SWIN_6_10_1_1_1.limits [df$SWIN_6_10_1_1_1 > 850] = NA
 SWIN_6_10_1_1_1.limits[df$SWIN_6_10_1_1_1 < 0] <- 0
 hist(SWIN_6_10_1_1_1.limits,breaks=100)
 plot(df$TIMESTAMP,SWIN_6_10_1_1_1.limits)
@@ -1007,7 +1008,7 @@ df <- df[!duplicated(df$TIMESTAMP), ]
 
 df$TIMESTAMP <- format(as.POSIXct(df$TIMESTAMP), format ="%Y-%m-%d %H:%M" )
 df$ts = format(as.POSIXct(df$ts), format ="%Y-%m-%d %H:%M")
-write.csv(x = df,file = 'C:/Users/klynoe/Documents/toolik/R_outputs/met/flux_met_c_20261001_20261031.csv',row.names = F,quote = T)
+write.csv(x = df,file = 'C:/Users/klynoe/Documents/toolik/R_outputs/met/US_RTS_flux_met_c_202505_202607.csv',row.names = F,quote = T)
 
 ```
 

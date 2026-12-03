@@ -32,7 +32,9 @@ Load data
 ```{r}
 
 
-df <- fread ("C:/Users/klynoe/Documents/toolik/R_outputs/met_and_flux/toolik_flux_met_20261001_20261031.csv")
+#df <- fread ("C:/Users/klynoe/Documents/toolik/R_outputs/met_and_flux/toolik_flux_met_20261001_20261031.csv")
+
+df <- fread ("C:/Users/klynoe/Documents/toolik/R_outputs/US_RTS_flux_biomet_tms_202505_202607.csv")
 
 ```
 
@@ -171,7 +173,7 @@ generate_two_week_plots_rad(df, "TIMESTAMP","SWIN_6_10_1_1_1")
 
 
 ### View all plots
-```{r}
+```{r, warning=FALSE}
 view_all_generated_plots_rad <- function(pattern = "^rad_plot_") {
   
   #Identify all objects in the global environment that start with 'plot_'
@@ -347,7 +349,7 @@ view_all_generated_plots_temp()
 ```{r}
 df <- df[!duplicated(df$TIMESTAMP), ]
 df$TIMESTAMP <- format(as.POSIXct(df$TIMESTAMP), format ="%Y-%m-%d %H:%M" )
-write.csv(x = df,file = 'C:/Users/klynoe/Documents/toolik/R_outputs/met_and_flux/toolik_flux_met_rpot_20261001_20261031.csv',row.names = F,quote = F)
+write.csv(x = df,file = 'C:/Users/klynoe/Documents/toolik/R_outputs/met_and_flux/US_RTS_flux_met_rpot_202505_202607.csv',row.names = F,quote = F)
 
 ```
 
